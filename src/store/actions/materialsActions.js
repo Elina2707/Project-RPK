@@ -19,17 +19,22 @@ const initialMaterials = [
   },
 ]
 
-export const showMaterials = createAsyncThunk(
-  'materials/showMaterials',
-  async () => initialMaterials,
-)
+export const showMaterials = createAsyncThunk('materials/showMaterials', async () => {
+  await new Promise((r) => setTimeout(r, 300))
+  return initialMaterials
+})
 
-export const createMaterial = createAsyncThunk(
-  'materials/createMaterial',
-  async (materialData) => materialData,
-)
+export const createMaterial = createAsyncThunk('materials/createMaterial', async (materialData) => {
+  await new Promise((r) => setTimeout(r, 300))
+  return materialData
+})
 
-export const deleteMaterial = createAsyncThunk(
-  'materials/deleteMaterial',
-  async (materialId) => materialId,
-)
+export const deleteMaterial = createAsyncThunk('materials/deleteMaterial', async (materialId) => {
+  await new Promise((r) => setTimeout(r, 200))
+  return materialId
+})
+
+export const deleteMaterials = createAsyncThunk('materials/deleteMaterials', async (ids) => {
+  await new Promise((r) => setTimeout(r, 250))
+  return ids
+})
