@@ -1,59 +1,49 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
+import { useAppSelector } from '../store/hooks'
+import {
+  showMaterials,
+  createMaterial,
+  deleteMaterial,
+  deleteMaterials,
+} from '../store/actions/materialsActions'
+import { selectLoading, selectError } from '../store/selectors/materialsSelectors'
 import MaterialForm from '../components/MaterialForm'
 import MaterialTable from '../components/MaterialTable'
-
-const initialMaterials = [
-  {
-    id: 1,
-    title: 'Основы алгоритмизации',
-    subject: 'Информатика',
-    author: 'Иванов И.И.',
-    type: 'Учебник',
-    year: 2022,
-  },
-  {
-    id: 2,
-    title: 'Методичка по лабораторным работам',
-    subject: 'Физика',
-    author: 'Петрова А.С.',
-    type: 'Методичка',
-    year: 2023,
-  },
-]
+import Spinner from '../components/Spinner'
 
 function Materials() {
-  const [materials, setMaterials] = useState(initialMaterials)
-  const [nextId, setNextId] = useState(
-    initialMaterials.length + 1
-  )
+  const dispatch = useDispatch()
+  const loading = useAppSelector(selectLoading)
+  const error = useAppSelector(selectError)
 
-  function handleAddMaterial(formData) {
-    const newMaterial = {
-      id: nextId,
-      ...formData,
-    }
+  useEffect(() => {
+    dispatch(showMaterials())
+  }, [dispatch])
 
-    setMaterials((prev) => [...prev, newMaterial])
-    setNextId((prev) => prev + 1)
-  }
+  const handleAddMaterial = (formData) =>
+    dispatch(createMaterial(formData)).unwrap()
 
-  function handleDeleteMaterial(id) {
-    setMaterials((prev) =>
-      prev.filter((material) => material.id !== id)
-    )
-  }
+  const handleDeleteMaterial = (id) =>
+    dispatch(deleteMaterial(id))
+
+  const handleDeleteSelected = (ids) =>
+    dispatch(deleteMaterials(ids))
 
   return (
     <section id="materials" className="materials-page">
       <h1>Учёт учебных материалов</h1>
+
+      {error && <p className="error-banner">Ошибка: {error}</p>}
+      {loading && <Spinner label="Загрузка данных" />}
 
       <MaterialForm onAddMaterial={handleAddMaterial} />
 
       <h2>Материалы</h2>
 
       <MaterialTable
-        materials={materials}
         onDeleteMaterial={handleDeleteMaterial}
+        onDeleteSelected={handleDeleteSelected}
       />
     </section>
   )
