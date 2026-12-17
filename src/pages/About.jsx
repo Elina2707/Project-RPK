@@ -1,65 +1,93 @@
 import { Link } from 'react-router-dom'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
+import Card from '@mui/material/Card'
+import CardContent from '@mui/material/CardContent'
+import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
+import ListItemText from '@mui/material/ListItemText'
+import Button from '@mui/material/Button'
 
 function About() {
   return (
-    <div className="about-page">
-      <section className="about-hero">
-        <span className="about-paw"></span>
-
-        <h1>О системе учёта учебных материалов</h1>
-
-        <p>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+      <Box
+        sx={{
+          textAlign: 'center',
+          p: 4,
+          borderRadius: 3,
+          background: 'linear-gradient(135deg, #f3e8ff, #ede9fe)',
+        }}
+      >
+        <Typography variant="h4" gutterBottom fontWeight={700}>
+          О системе учёта учебных материалов
+        </Typography>
+        <Typography color="text.secondary">
           Порядок в материалах — залог успешной учёбы!
-        </p>
-      </section>
+        </Typography>
+      </Box>
 
-      <section className="about-card">
-        <h2>Наша система</h2>
+      <Card elevation={2}>
+        <CardContent>
+          <Typography variant="h6" gutterBottom>Наша система</Typography>
+          <Typography paragraph>
+            StudyMaterials — это удобная система, где хранятся сведения об учебниках,
+            методичках, презентациях и лабораторных работах.
+          </Typography>
+          <Typography>
+            Мы стремимся создать комфортные условия для преподавателей и студентов,
+            а также помочь систематизировать учебные материалы.
+          </Typography>
+        </CardContent>
+      </Card>
 
-        <p>
-          StudyMaterials — это удобная система, где хранятся
-          сведения об учебниках, методичках, презентациях и
-          лабораторных работах.
-        </p>
+      <Card elevation={2}>
+        <CardContent>
+          <Typography variant="h6" gutterBottom>Возможности системы</Typography>
+          <List dense>
+            {[
+              'Добавление учебников',
+              'Учёт методичек',
+              'Хранение презентаций',
+              'Учёт лабораторных работ',
+              'Просмотр и удаление записей',
+            ].map((t) => (
+              <ListItem key={t} disableGutters>
+                <ListItemText primary={`• ${t}`} />
+              </ListItem>
+            ))}
+          </List>
+        </CardContent>
+      </Card>
 
-        <p>
-          Мы стремимся создать комфортные условия для
-          преподавателей и студентов, а также помочь
-          систематизировать учебные материалы.
-        </p>
-      </section>
+      <Card elevation={2}>
+        <CardContent>
+          <Typography variant="h6" gutterBottom>Наши преимущества</Typography>
+          <List dense>
+            {[
+              'Удобный интерфейс для работы с материалами',
+              'Быстрый поиск и фильтрация',
+              'Учёт дисциплин и авторов',
+              'Забота о порядке в учебном процессе',
+            ].map((t) => (
+              <ListItem key={t} disableGutters>
+                <ListItemText primary={`• ${t}`} />
+              </ListItem>
+            ))}
+          </List>
+        </CardContent>
+      </Card>
 
-      <section className="about-card">
-        <h2>Возможности системы</h2>
+      <Typography align="center" color="text.secondary" variant="body2">
+        StudyMaterials — знания начинаются с порядка
+      </Typography>
 
-        <ul>
-          <li> Добавление учебников</li>
-          <li>Учёт методичек</li>
-          <li> Хранение презентаций</li>
-          <li> Учёт лабораторных работ</li>
-          <li> Просмотр и удаление записей</li>
-        </ul>
-      </section>
-
-      <section className="about-card">
-        <h2>Наши преимущества</h2>
-
-        <ul>
-          <li>Удобный интерфейс для работы с материалами</li>
-          <li>Быстрый поиск и фильтрация</li>
-          <li>Учёт дисциплин и авторов</li>
-          <li>Забота о порядке в учебном процессе</li>
-        </ul>
-      </section>
-
-      <p className="about-footer">
-        StudyMaterials — знания начинаются с порядка 
-      </p>
-
-        <Link className="demo-link" to="/login">
-            Перейти к входу.
-        </Link>
-    </div>
+      <Box sx={{ textAlign: 'center' }}>
+        <Button component={Link} to="/login" variant="contained" size="large">
+          Перейти к входу
+        </Button>
+      </Box>
+    </Box>
   )
 }
 
